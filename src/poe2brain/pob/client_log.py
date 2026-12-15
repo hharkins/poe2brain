@@ -17,8 +17,8 @@ _RECORD = re.compile(
 _ZONE = re.compile(r"You have entered (.+?)\.?")
 # PoE2 logs no "You have entered"; each zone change sets the scene source instead.
 _SCENE = re.compile(r"\[SCENE\] Set Source \[(.+)\]")
-# Loading transitions set these placeholders between real zones.
-_SCENE_PLACEHOLDER = re.compile(r"\(null\)|Act \d+")
+# Loading transitions and client startup set these placeholders between real zones.
+_SCENE_PLACEHOLDER = re.compile(r"\((?:null|unknown)\)|Act \d+")
 _DEATH = re.compile(r"You (?:(?:have )?died|(?:have been|were) (?:slain|killed)(?: by .+)?)[.!]?")
 # Byte prefilters for callers that scan raw lines before decoding them.
 ZONE_MARKERS = (b"You have entered ", b"[SCENE] Set Source [")
